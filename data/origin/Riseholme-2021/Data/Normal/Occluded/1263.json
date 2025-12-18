@@ -1,0 +1,72 @@
+{
+  "info": {
+    "description": "Riseholme-2021 Strawberry Dataset - Occluded Category",
+    "version": "1.0",
+    "year": 2025,
+    "contributor": "search engine",
+    "source": "augmented",
+    "license": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "images": [
+    {
+      "id": 2461363020,
+      "width": 71,
+      "height": 75,
+      "file_name": "1263.png",
+      "size": 14567,
+      "format": "PNG",
+      "url": "",
+      "hash": "",
+      "status": "success",
+      "category": "OCCLUDED",
+      "folder_path": "Normal/Occluded/1263.png",
+      "dataset_info": {
+        "total_images": 3520,
+        "category_count": 499,
+        "category_percentage": "14.2%"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": 2461363020,
+      "image_id": 2461363020,
+      "category_id": 1,
+      "bbox": [
+        0,
+        0,
+        71,
+        75
+      ],
+      "area": 5325,
+      "iscrowd": 0,
+      "strawberry_condition": "occluded",
+      "growth_stage": "partially_visible",
+      "data_collection": {
+        "platform": "Thorvald mobile robotic platform",
+        "location": "Riseholme campus, University of Lincoln, UK",
+        "environment": "Polytunnel strawberry research farm",
+        "camera": "Side-mounted RGB camera"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "OCCLUDED",
+      "supercategory": "STRAWBERRY",
+      "description": "Strawberry partially covered by leaves or other strawberries",
+      "dataset_statistics": {
+        "count": 499,
+        "percentage": "14.2%",
+        "average_size": [
+          71,
+          75
+        ]
+      }
+    }
+  ]
+}

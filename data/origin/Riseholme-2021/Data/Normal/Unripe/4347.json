@@ -1,0 +1,72 @@
+{
+  "info": {
+    "description": "Riseholme-2021 Strawberry Dataset - Unripe Category",
+    "version": "1.0",
+    "year": 2025,
+    "contributor": "search engine",
+    "source": "augmented",
+    "license": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "images": [
+    {
+      "id": 4042689019,
+      "width": 59,
+      "height": 61,
+      "file_name": "4347.png",
+      "size": 12219,
+      "format": "PNG",
+      "url": "",
+      "hash": "",
+      "status": "success",
+      "category": "UNRIPE",
+      "folder_path": "Normal/Unripe/4347.png",
+      "dataset_info": {
+        "total_images": 3520,
+        "category_count": 2406,
+        "category_percentage": "68.4%"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": 4042689019,
+      "image_id": 4042689019,
+      "category_id": 1,
+      "bbox": [
+        0,
+        0,
+        59,
+        61
+      ],
+      "area": 3599,
+      "iscrowd": 0,
+      "strawberry_condition": "unripe",
+      "growth_stage": "immature",
+      "data_collection": {
+        "platform": "Thorvald mobile robotic platform",
+        "location": "Riseholme campus, University of Lincoln, UK",
+        "environment": "Polytunnel strawberry research farm",
+        "camera": "Side-mounted RGB camera"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "UNRIPE",
+      "supercategory": "STRAWBERRY",
+      "description": "Immature strawberry still developing",
+      "dataset_statistics": {
+        "count": 2406,
+        "percentage": "68.4%",
+        "average_size": [
+          59,
+          61
+        ]
+      }
+    }
+  ]
+}

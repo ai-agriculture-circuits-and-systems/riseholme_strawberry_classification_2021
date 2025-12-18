@@ -1,0 +1,72 @@
+{
+  "info": {
+    "description": "Riseholme-2021 Strawberry Dataset - Anomalous Category",
+    "version": "1.0",
+    "year": 2025,
+    "contributor": "search engine",
+    "source": "augmented",
+    "license": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "images": [
+    {
+      "id": 6541638020,
+      "width": 60,
+      "height": 60,
+      "file_name": "2509.png",
+      "size": 2429,
+      "format": "PNG",
+      "url": "",
+      "hash": "",
+      "status": "success",
+      "category": "ANOMALOUS",
+      "folder_path": "Anomalous/2509.png",
+      "dataset_info": {
+        "total_images": 3520,
+        "category_count": 153,
+        "category_percentage": "4.3%"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": 6541638020,
+      "image_id": 6541638020,
+      "category_id": 1,
+      "bbox": [
+        0,
+        0,
+        60,
+        60
+      ],
+      "area": 3600,
+      "iscrowd": 0,
+      "strawberry_condition": "anomalous",
+      "growth_stage": "diseased",
+      "data_collection": {
+        "platform": "Thorvald mobile robotic platform",
+        "location": "Riseholme campus, University of Lincoln, UK",
+        "environment": "Polytunnel strawberry research farm",
+        "camera": "Side-mounted RGB camera"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "ANOMALOUS",
+      "supercategory": "STRAWBERRY",
+      "description": "Strawberry with health issues or diseases",
+      "dataset_statistics": {
+        "count": 153,
+        "percentage": "4.3%",
+        "average_size": [
+          60,
+          60
+        ]
+      }
+    }
+  ]
+}

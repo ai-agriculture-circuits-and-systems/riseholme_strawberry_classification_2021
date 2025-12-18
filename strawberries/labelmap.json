@@ -1,0 +1,33 @@
+[
+  {
+    "object_id": 0,
+    "label_id": 0,
+    "keyboard_shortcut": "0",
+    "object_name": "background"
+  },
+  {
+    "object_id": 1,
+    "label_id": 1,
+    "keyboard_shortcut": "1",
+    "object_name": "ripe"
+  },
+  {
+    "object_id": 2,
+    "label_id": 2,
+    "keyboard_shortcut": "2",
+    "object_name": "unripe"
+  },
+  {
+    "object_id": 3,
+    "label_id": 3,
+    "keyboard_shortcut": "3",
+    "object_name": "occluded"
+  },
+  {
+    "object_id": 4,
+    "label_id": 4,
+    "keyboard_shortcut": "4",
+    "object_name": "anomalous"
+  }
+]
+

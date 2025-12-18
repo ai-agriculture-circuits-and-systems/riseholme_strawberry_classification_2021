@@ -1,0 +1,72 @@
+{
+  "info": {
+    "description": "Riseholme-2021 Strawberry Dataset - Ripe Category",
+    "version": "1.0",
+    "year": 2025,
+    "contributor": "search engine",
+    "source": "augmented",
+    "license": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "images": [
+    {
+      "id": 4806469018,
+      "width": 75,
+      "height": 81,
+      "file_name": "130.png",
+      "size": 7029,
+      "format": "PNG",
+      "url": "",
+      "hash": "",
+      "status": "success",
+      "category": "RIPE",
+      "folder_path": "Normal/Ripe/130.png",
+      "dataset_info": {
+        "total_images": 3520,
+        "category_count": 462,
+        "category_percentage": "13.1%"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": 4806469018,
+      "image_id": 4806469018,
+      "category_id": 1,
+      "bbox": [
+        0,
+        0,
+        75,
+        81
+      ],
+      "area": 6075,
+      "iscrowd": 0,
+      "strawberry_condition": "ripe",
+      "growth_stage": "mature",
+      "data_collection": {
+        "platform": "Thorvald mobile robotic platform",
+        "location": "Riseholme campus, University of Lincoln, UK",
+        "environment": "Polytunnel strawberry research farm",
+        "camera": "Side-mounted RGB camera"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "RIPE",
+      "supercategory": "STRAWBERRY",
+      "description": "Fully matured strawberry ready for harvest",
+      "dataset_statistics": {
+        "count": 462,
+        "percentage": "13.1%",
+        "average_size": [
+          75,
+          81
+        ]
+      }
+    }
+  ]
+}

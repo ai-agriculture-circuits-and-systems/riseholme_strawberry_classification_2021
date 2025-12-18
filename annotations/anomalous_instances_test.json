@@ -1,0 +1,38 @@
+{
+  "info": {
+    "year": 2025,
+    "version": "1.0",
+    "description": "Riseholme Strawberry Classification anomalous test split",
+    "url": "https://github.com/ctyeong/Riseholme-2021"
+  },
+  "images": [],
+  "annotations": [],
+  "categories": [
+    {
+      "id": 0,
+      "name": "background",
+      "supercategory": "background"
+    },
+    {
+      "id": 1,
+      "name": "ripe",
+      "supercategory": "strawberry"
+    },
+    {
+      "id": 2,
+      "name": "unripe",
+      "supercategory": "strawberry"
+    },
+    {
+      "id": 3,
+      "name": "occluded",
+      "supercategory": "strawberry"
+    },
+    {
+      "id": 4,
+      "name": "anomalous",
+      "supercategory": "strawberry"
+    }
+  ],
+  "licenses": []
+}
