@@ -1,23 +1,39 @@
-# Riseholme Strawberry Classification 2021 Dataset 🍓
+# Riseholme Strawberry Classification 2021 Dataset
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/ctyeong/Riseholme-2021)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-green?logo=creativecommons&logoColor=white)](https://creativecommons.org/licenses/by/4.0/)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue?logo=semver&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021)
+[![GitHub stars](https://img.shields.io/github/stars/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021?style=flat&logo=github&label=Stars&color=orange&labelColor=orange&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021)
+[![GitHub forks](https://img.shields.io/github/forks/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021?style=flat&logo=github&label=Forks&color=yellow&labelColor=yellow&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021)
+[![GitHub watchers](https://img.shields.io/github/watchers/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021?style=flat&logo=github&label=Watchers&color=cyan&labelColor=cyan&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021)
+[![GitHub issues](https://img.shields.io/github/issues/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021?style=flat&logo=github&label=Issues&color=red&labelColor=red&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021/issues)
+[![GitHub pull requests](https://img.shields.io/github/issues-pr/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021?style=flat&logo=github&label=PRs&color=lime&labelColor=lime&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021/pulls)
+[![GitHub contributors](https://img.shields.io/github/contributors/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021?style=flat&logo=github&label=Contributors&color=purple&labelColor=purple&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021/graphs/contributors)
+[![GitHub last commit](https://img.shields.io/github/last-commit/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021?style=flat&logo=github&label=Last%20Commit&color=gray&labelColor=gray&logoColor=white)](https://github.com/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021/commits)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.xxxxx-indigo?logo=doi&logoColor=white)](https://doi.org/10.5281/zenodo.xxxxx)
 
 A comprehensive dataset containing over 3,500 high-resolution images of strawberries at various growth stages, along with anomalous instances. This dataset is specifically designed for fruit anomaly detection research and robotic monitoring applications in agriculture.
 
-**Project page**: `https://github.com/ctyeong/Riseholme-2021`
+- **Project page**: `https://github.com/ctyeong/Riseholme-2021`
+- **Original paper**: `https://arxiv.org/abs/2109.10135`
+- **Dataset repository**: `https://github.com/ai-agriculture-circuits-and-systems/riseholme_strawberry_classification_2021`
 
 ## TL;DR
 
-- **Task**: Classification, One-class Classification (Anomaly Detection)
+- **Task**: Classification (Anomaly Detection)
 - **Modality**: RGB
-- **Platform**: Ground (Thorvald mobile robotic platform)
+- **Platform**: Ground
 - **Real/Synthetic**: Real
-- **Images**: 3,520 strawberry images across 4 categories (ripe, unripe, occluded, anomalous)
+- **Images**: 3,520 labeled images
+- **Classes**: 4 categories
+  - **Ripe**: 462 images
+  - **Unripe**: 2,406 images
+  - **Occluded**: 499 images
+  - **Anomalous**: 153 images
 - **Resolution**: Variable (typically 59×61 to 75×81 pixels)
-- **Annotations**: CSV (per-image), COCO JSON (generated)
-- **License**: CC BY 4.0
-- **Citation**: see below
+- **Annotations**: COCO JSON (image-level via full-image boxes)
+- **Total annotations**: 3,520 (one per image for classification)
+- **License**: CC BY 4.0 (see LICENSE)
+- **Citation**: See below
 
 ## Table of Contents
 
@@ -37,11 +53,9 @@ A comprehensive dataset containing over 3,500 high-resolution images of strawber
 
 ## Download
 
-**Original dataset**: `https://github.com/ctyeong/Riseholme-2021`
-
-This repo hosts structure and conversion scripts only; place the downloaded folders under this directory.
-
-**Local license file**: See `LICENSE` in the root directory.
+- **Original dataset**: `https://github.com/ctyeong/Riseholme-2021`
+- **This repository**: Hosts structure and conversion scripts only; place the downloaded folders under this directory.
+- **Local license file**: See `LICENSE` (CC BY 4.0).
 
 ## Dataset Structure
 
@@ -135,120 +149,20 @@ riseholme_strawberry_classification_2021/
 
 ## Annotation Schema
 
-### CSV Format
+- **CSV format** (stored under `strawberries/{subcategory}/csv/{image_name}.csv`):
+  - Format: `#item,x,y,width,height,label`
+  - Coordinates use the top-left corner as origin (0, 0)
+  - Units are in pixels
+  - Bounding box format: `[x, y, width, height]`
+  - Label: Category ID (1=ripe, 2=unripe, 3=occluded, 4=anomalous)
+  - For classification tasks, the bounding box typically covers the entire image `[0, 0, image_width, image_height]`
 
-Each image has a corresponding CSV annotation file in `strawberries/{subcategory}/csv/{image_name}.csv`:
+- **COCO format** (generated):
+  - Generated using the provided conversion script
+  - Follows standard COCO annotation format with images, annotations, and categories
+  - Bounding boxes in `[x, y, width, height]` format
 
-```csv
-#item,x,y,width,height,label
-0,0,0,75,81,1
-```
-
-- **Coordinates**: `x, y` - top-left corner of bounding box (pixels)
-- **Dimensions**: `width, height` - bounding box dimensions (pixels)
-- **Label**: Category ID (1=ripe, 2=unripe, 3=occluded, 4=anomalous)
-
-For classification tasks, the bounding box typically covers the entire image `[0, 0, image_width, image_height]`.
-
-### COCO Format
-
-COCO format JSON files are generated in the `annotations/` directory. Example structure:
-
-```json
-{
-  "info": {
-    "year": 2025,
-    "version": "1.0",
-    "description": "Riseholme Strawberry Classification ripe train split",
-    "url": "https://github.com/ctyeong/Riseholme-2021"
-  },
-  "images": [
-    {
-      "id": 1234567890,
-      "file_name": "strawberries/ripe/images/977.png",
-      "width": 75,
-      "height": 81
-    }
-  ],
-  "annotations": [
-    {
-      "id": 1,
-      "image_id": 1234567890,
-      "category_id": 1,
-      "bbox": [0, 0, 75, 81],
-      "area": 6075,
-      "iscrowd": 0
-    }
-  ],
-  "categories": [
-    {
-      "id": 0,
-      "name": "background",
-      "supercategory": "background"
-    },
-    {
-      "id": 1,
-      "name": "ripe",
-      "supercategory": "strawberry"
-    },
-    {
-      "id": 2,
-      "name": "unripe",
-      "supercategory": "strawberry"
-    },
-    {
-      "id": 3,
-      "name": "occluded",
-      "supercategory": "strawberry"
-    },
-    {
-      "id": 4,
-      "name": "anomalous",
-      "supercategory": "strawberry"
-    }
-  ],
-  "licenses": []
-}
-```
-
-### Label Maps
-
-Label mapping is defined in `strawberries/labelmap.json`:
-
-```json
-[
-  {
-    "object_id": 0,
-    "label_id": 0,
-    "keyboard_shortcut": "0",
-    "object_name": "background"
-  },
-  {
-    "object_id": 1,
-    "label_id": 1,
-    "keyboard_shortcut": "1",
-    "object_name": "ripe"
-  },
-  {
-    "object_id": 2,
-    "label_id": 2,
-    "keyboard_shortcut": "2",
-    "object_name": "unripe"
-  },
-  {
-    "object_id": 3,
-    "label_id": 3,
-    "keyboard_shortcut": "3",
-    "object_name": "occluded"
-  },
-  {
-    "object_id": 4,
-    "label_id": 4,
-    "keyboard_shortcut": "4",
-    "object_name": "anomalous"
-  }
-]
-```
+- **Label maps**: Label mapping defined in `strawberries/labelmap.json` (background, ripe, unripe, occluded, anomalous)
 
 ## Stats and Splits
 
@@ -277,7 +191,38 @@ Note: The anomalous category is not included in the default splits as this datas
 
 ## Quick Start
 
-### Convert to COCO Format
+### Using COCO API
+
+```python
+from pycocotools.coco import COCO
+import json
+
+# Load COCO annotations
+coco = COCO('annotations/ripe_instances_train.json')
+
+# Get all image IDs
+img_ids = coco.getImgIds()
+print(f"Total images: {len(img_ids)}")
+
+# Get all category IDs
+cat_ids = coco.getCatIds()
+categories = [coco.loadCats([id])[0]['name'] for id in cat_ids]
+print(f"Categories: {categories}")
+
+# Load a specific image and its annotations
+img_id = img_ids[0]
+img_info = coco.loadImgs([img_id])[0]
+ann_ids = coco.getAnnIds(imgIds=[img_id])
+anns = coco.loadAnns(ann_ids)
+
+print(f"Image: {img_info['file_name']}")
+print(f"Size: {img_info['width']}x{img_info['height']}")
+print(f"Annotations: {len(anns)}")
+```
+
+### Converting to COCO format
+
+If you need to regenerate COCO annotations from CSV files:
 
 ```bash
 python scripts/convert_to_coco.py --root . --out annotations --combined
@@ -285,51 +230,26 @@ python scripts/convert_to_coco.py --root . --out annotations --combined
 
 This will generate COCO format JSON files for each subcategory and combined files.
 
-### Load with COCO API
-
-```python
-from pycocotools.coco import COCO
-import json
-
-# Load COCO annotation file
-coco = COCO('annotations/ripe_instances_train.json')
-
-# Get all image IDs
-img_ids = coco.getImgIds()
-print(f"Number of images: {len(img_ids)}")
-
-# Get annotations for an image
-ann_ids = coco.getAnnIds(imgIds=img_ids[0])
-anns = coco.loadAnns(ann_ids)
-print(f"Annotations: {anns}")
-```
-
 ### Dependencies
 
-Required:
-- `Pillow>=9.5`
+**Required**:
+- `Pillow>=9.5` (for image processing)
 
-Optional (for COCO API):
-- `pycocotools>=2.0.7`
+**Optional**:
+- `pycocotools>=2.0.7` (for COCO API)
 
-Install dependencies:
+Install with:
 ```bash
 pip install -r requirements.txt
 ```
 
 ## Evaluation and Baselines
 
-### Target Application
-
-**One-class Classification** is the primary target task, designed under the assumption that during training, only images of normal classes are available. Once trained, detectors are expected to classify anomalous instances. We recommend learning models on "all" but the "anomalous" category to later detect anomalous images.
-
-### Evaluation Metrics
-
-Common evaluation metrics for anomaly detection tasks:
-- **AUROC** (Area Under ROC Curve)
-- **AUPRC** (Area Under Precision-Recall Curve)
-- **F1 Score**
-- **Accuracy**
+- **Primary metric**: 
+  - Classification: Accuracy, Precision, Recall, F1-score (per class and macro-averaged)
+  - Anomaly Detection: AUROC (Area Under ROC Curve), AUPRC (Area Under Precision-Recall Curve)
+- **Baseline results**: See original papers for baseline results
+- **Note**: One-class classification is the primary target task, designed under the assumption that during training, only images of normal classes are available. We recommend learning models on "all" but the "anomalous" category to later detect anomalous images.
 
 ## Datasheet (Data Card)
 
@@ -339,54 +259,48 @@ This dataset was created to support research in fruit anomaly detection and robo
 
 ### Composition
 
-The dataset consists of 3,520 PNG images of strawberries captured using a side-mounted RGB camera on a Thorvald mobile robotic platform. Images are categorized into 4 classes:
-- **Ripe**: Fully matured strawberries ready for harvest
-- **Unripe**: Immature strawberries still developing
-- **Occluded**: Healthy strawberries that are overlaying one another or covered by green stems
-- **Anomalous**: Strawberries with health issues or diseases
+The dataset consists of:
+- **Image types**: PNG images of strawberries captured using a side-mounted RGB camera on a Thorvald mobile robotic platform
+- **Categories**: 4 classes (ripe, unripe, occluded, anomalous)
+- **Annotation format**: Per-image CSV files with full-image bounding boxes for classification
 
 ### Collection Process
 
-The dataset was collected using a commercial mobile robotic platform (Thorvald) at the strawberry research farm at the Riseholme campus of the University of Lincoln, UK. A side-mounted RGB camera captured images of normal and anomalous strawberries while the robot moved along lanes in polytunnels.
+- **Source**: Images collected using a commercial mobile robotic platform (Thorvald) at the strawberry research farm at the Riseholme campus of the University of Lincoln, UK
+- **Annotation tool**: Human experts examined each image to crop strawberry-centered regions and label them with one of the four categories
+- **Validation**: Images verified for correct category labels
 
 ### Preprocessing
 
-Data annotation involved human experts who examined each image to crop strawberry-centered regions and label them with one of the four categories. Each image is stored as a PNG file with variable resolution (typically 59×61 to 75×81 pixels).
+- Images stored as PNG files with variable resolution (typically 59×61 to 75×81 pixels)
+- Data annotation involved human experts who examined each image to crop strawberry-centered regions
+- Annotations provided in CSV format and converted to COCO format using the provided conversion script
 
 ### Distribution
 
-The dataset is distributed under the Creative Commons Attribution 4.0 International License (CC BY 4.0), allowing commercial use with attribution.
+- Dataset is distributed under CC BY 4.0 license
+- Original source: `https://github.com/ctyeong/Riseholme-2021`
 
 ### Maintenance
 
-The dataset is maintained by the original authors. For updates and issues, please refer to the original repository: `https://github.com/ctyeong/Riseholme-2021`
+- Dataset structure has been standardized according to the dataset structure specification
+- COCO format annotations are generated from CSV files using the provided conversion script
 
 ## Known Issues and Caveats
 
 1. **Class Imbalance**: The dataset has severe class imbalance (95.7% normal vs 4.3% anomalous), which reflects realistic scenarios but may require special handling during training.
-
-2. **Image Resolution**: Images have variable resolution (typically 59×61 to 75×81 pixels), which is relatively small compared to typical computer vision datasets.
-
+2. **Small Image Resolution**: Images have variable resolution (typically 59×61 to 75×81 pixels), which is relatively small compared to typical computer vision datasets.
 3. **Split Scenarios**: The original dataset provides multiple split scenarios (R, U, RU, RUO). The default splits in this standardized version use the RUO scenario (all healthy categories). Other scenarios can be created by modifying the split files.
-
 4. **Anomalous Category**: The anomalous category is not included in the default train/val/test splits, as this dataset is designed for one-class classification tasks.
-
 5. **Coordinate System**: All bounding boxes use the standard image coordinate system with origin at top-left corner (0, 0).
 
 ## License
 
-This dataset is licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
-
-See `LICENSE` file in the root directory for full license text.
-
-**Summary**: You are free to:
-- Share — copy and redistribute the material in any medium or format
-- Adapt — remix, transform, and build upon the material for any purpose, even commercially
-
-Under the following terms:
-- Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made.
+This dataset is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
 Check the original dataset terms and cite appropriately.
+
+See `LICENSE` file for full license text.
 
 ## Citation
 
@@ -421,15 +335,7 @@ If you use this dataset in your research, please cite one of the following paper
 
 ## Contact
 
-**Maintainers**: 
-- Dataset structure and conversion scripts maintained by the standardization team
-
-**Original Authors**:
-- **Taeyeong Choi**: tchoi3@kennesaw.edu
-- **Grzegorz Cielniak**: gcielniak@lincoln.ac.uk
-
-**Source**: 
-- Repository: `https://github.com/ctyeong/Riseholme-2021`
-- Paper 1: [arXiv:2109.10135](https://arxiv.org/abs/2109.10135)
-- Paper 2: [Computers and Electronics in Agriculture](https://doi.org/10.1016/j.compag.2024.109416)
+- **Maintainers**: Open to contributions via issue tracker
+- **Original authors**: Taeyeong Choi (tchoi3@kennesaw.edu), Grzegorz Cielniak (gcielniak@lincoln.ac.uk)
+- **Source**: `https://github.com/ctyeong/Riseholme-2021`
 
